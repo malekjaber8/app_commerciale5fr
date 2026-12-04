@@ -1,4 +1,4 @@
-import { addDoc, collection, doc, getDocs, limit, orderBy, query, serverTimestamp, updateDoc, where, type Timestamp } from 'firebase/firestore'
+import { addDoc, collection, doc, getDocs, orderBy, query, serverTimestamp, updateDoc, where, type Timestamp } from 'firebase/firestore'
 import { db } from '../firebase'
 import type { QuoteLine } from '../types'
 import { TIMBRE } from './db'
@@ -82,9 +82,10 @@ export async function fetchMyQuotes(uid: string): Promise<QuoteDoc[]> {
   return snap.docs.map(toDoc).sort((a, b) => (b.createdAt?.seconds ?? 0) - (a.createdAt?.seconds ?? 0))
 }
 
-/** Tous les devis (admin). */
+/** Tous les devis (admin). Sans limite : un devis non solde ne doit jamais disparaitre de la vue admin
+ * simplement parce que d'autres devis plus recents ont ete crees depuis. */
 export async function fetchAllQuotes(): Promise<QuoteDoc[]> {
-  const snap = await getDocs(query(collection(db, 'quotes'), orderBy('createdAt', 'desc'), limit(300)))
+  const snap = await getDocs(query(collection(db, 'quotes'), orderBy('createdAt', 'desc')))
   return snap.docs.map(toDoc)
 }
 
