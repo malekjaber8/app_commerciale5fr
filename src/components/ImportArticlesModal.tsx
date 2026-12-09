@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Layers, PackagePlus, X } from 'lucide-react'
-import { newProductId, saveProduct } from '../lib/products'
+import { CUSTOM_PREFIX, isCustomId, newProductId, saveProduct } from '../lib/products'
 import { useSettings } from '../store/settings'
 import { Field, inputCls, Modal } from './ui'
 
@@ -135,22 +135,32 @@ function MultiArticleImport({ flatCats, onClose }: { flatCats: { id: string; lab
 
 // --- Mode "un article, plusieurs variantes" (ex : un tissu en plusieurs coloris) ---
 
-interface VariantRow { label: string; code: string; price: string }
+interface VariantRow { label: string; code: string; price: string; duplicate?: boolean }
 
 function SingleArticleImport({ flatCats, onClose }: { flatCats: { id: string; label: string }[]; onClose: () => void }) {
+  const { settings, save, articles, products } = useSettings()
+  const [target, setTarget] = useState<'new' | 'existing'>('new')
   const [categoryId, setCategoryId] = useState(flatCats[0]?.id ?? '')
   const [name, setName] = useState('')
+  const [targetId, setTargetId] = useState('')
   const [text, setText] = useState('')
   const [rows, setRows] = useState<VariantRow[] | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
 
+  const inCategory = useMemo(() => articles.filter(a => a.categoryId === categoryId), [articles, categoryId])
+  const targetArticle = target === 'existing' ? (inCategory.find(a => a.id === targetId) ?? null) : null
+  const effectiveName = target === 'existing' ? (targetArticle?.name ?? '') : name
+  const existingLabels = useMemo(() => new Set((targetArticle?.variants ?? []).map(v => norm(v.label))), [targetArticle])
+
   const preview = () => {
     setError('')
-    if (!name.trim()) return setError("Donnez le nom de l'article.")
+    if (target === 'new' && !name.trim()) return setError("Donnez le nom de l'article.")
+    if (target === 'existing' && !targetArticle) return setError("Choisissez l'article auquel ajouter ces variantes.")
     const parsed = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(line => {
       const [designation = '', code = '', price = ''] = splitLine(line)
-      return { label: stripArticleName(designation, name), code, price }
+      const label = stripArticleName(designation, effectiveName)
+      return { label, code, price, duplicate: existingLabels.has(norm(label)) }
     })
     if (!parsed.length) return setError('Collez au moins une ligne (une par variante).')
     setRows(parsed)
@@ -159,17 +169,28 @@ function SingleArticleImport({ flatCats, onClose }: { flatCats: { id: string; la
   const patch = (i: number, p: Partial<VariantRow>) => setRows(rs => rs!.map((r, k) => (k === i ? { ...r, ...p } : r)))
   const removeRow = (i: number) => setRows(rs => rs!.filter((_, k) => k !== i))
   const rowValid = (r: VariantRow) => !!r.label.trim() && !!r.price.trim()
-  const allValid = rows != null && rows.length > 0 && rows.every(rowValid)
+  const newRows = rows?.filter(r => !r.duplicate) ?? []
+  const allValid = rows != null && rows.length > 0 && rows.every(rowValid) && newRows.length > 0
 
   const submit = async () => {
     if (!rows || !allValid) return
     setBusy(true); setError('')
     try {
-      const variants = rows.map(r => {
+      const variants = newRows.map(r => {
         const price = parseFloat(r.price.replace(',', '.').replace(/[^0-9.]/g, ''))
         return { label: r.label.trim(), price: Number.isNaN(price) ? null : price, ...(r.code.trim() ? { code: r.code.trim() } : {}) }
       })
-      await saveProduct(newProductId(), { name: name.trim(), desc: '', categoryId, unit: '', variants, images: [] })
+      if (target === 'existing' && targetArticle) {
+        if (isCustomId(targetArticle.id)) {
+          const p = products.find(x => x.id === targetArticle.id.slice(CUSTOM_PREFIX.length))
+          if (!p) throw new Error('missing')
+          await saveProduct(p.id, { name: p.name, desc: p.desc, categoryId: p.categoryId, unit: p.unit, images: p.images, variants: [...p.variants, ...variants] })
+        } else {
+          await save({ ...settings, extraVariants: { ...settings.extraVariants, [targetArticle.id]: [...(settings.extraVariants?.[targetArticle.id] ?? []), ...variants] } })
+        }
+      } else {
+        await saveProduct(newProductId(), { name: name.trim(), desc: '', categoryId, unit: '', variants, images: [] })
+      }
       onClose()
     } catch {
       setError('Enregistrement impossible. Verifiez la connexion et les regles Firestore.')
@@ -179,16 +200,37 @@ function SingleArticleImport({ flatCats, onClose }: { flatCats: { id: string; la
 
   if (!rows) return (
     <>
+      <div className="grid gap-2 sm:grid-cols-2">
+        <button onClick={() => setTarget('new')} className={`rounded-xl border-2 px-3 py-2 text-left text-sm font-semibold ${target === 'new' ? 'border-teal bg-teal/10 text-navy' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}`}>Nouvel article</button>
+        <button onClick={() => setTarget('existing')} className={`rounded-xl border-2 px-3 py-2 text-left text-sm font-semibold ${target === 'existing' ? 'border-teal bg-teal/10 text-navy' : 'border-slate-200 text-slate-600 hover:bg-slate-50'}`}>Ajouter a un article deja cree</button>
+      </div>
       <div className="grid gap-3 sm:grid-cols-2">
         <Field label="Categorie *">
-          <select className={inputCls} value={categoryId} onChange={e => setCategoryId(e.target.value)}>
+          <select className={inputCls} value={categoryId} onChange={e => { setCategoryId(e.target.value); setTargetId('') }}>
             {flatCats.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
           </select>
         </Field>
-        <Field label="Nom de l'article *">
-          <input className={inputCls} value={name} onChange={e => setName(e.target.value)} placeholder="Ex : Tissu Estampe Dore" />
-        </Field>
+        {target === 'existing' ? (
+          <Field label="Article existant *">
+            <select className={inputCls} value={targetId} onChange={e => setTargetId(e.target.value)}>
+              <option value="">{inCategory.length ? 'Choisir dans cette categorie...' : 'Aucun article dans cette categorie'}</option>
+              {inCategory.map(a => <option key={a.id} value={a.id}>{a.name} ({a.variants.length} variante{a.variants.length > 1 ? 's' : ''})</option>)}
+            </select>
+          </Field>
+        ) : (
+          <Field label="Nom de l'article *">
+            <input className={inputCls} value={name} onChange={e => setName(e.target.value)} placeholder="Ex : Tissu Estampe Dore" />
+          </Field>
+        )}
       </div>
+      {targetArticle && (
+        <div className="rounded-xl bg-slate-50 p-3">
+          <div className="mb-1 text-xs font-semibold text-slate-600">Deja dans « {targetArticle.name} » :</div>
+          <div className="flex max-h-28 flex-wrap gap-1.5 overflow-y-auto">
+            {targetArticle.variants.map(v => <span key={v.label} className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] text-slate-600">{v.label}</span>)}
+          </div>
+        </div>
+      )}
       <p className="text-sm text-slate-600">
         Collez une ligne par variante, au format <b>Designation ; Code ; Prix</b> (la designation complete ou juste la variante, ex « C1 »).
       </p>
@@ -204,10 +246,10 @@ function SingleArticleImport({ flatCats, onClose }: { flatCats: { id: string; la
 
   return (
     <>
-      <div className="rounded-lg bg-slate-50 px-3 py-2 text-sm"><b>{name}</b> — <span className="text-slate-500">{flatCats.find(c => c.id === categoryId)?.label}</span></div>
+      <div className="rounded-lg bg-slate-50 px-3 py-2 text-sm"><b>{effectiveName}</b> — <span className="text-slate-500">{flatCats.find(c => c.id === categoryId)?.label}</span></div>
       <div className="max-h-96 space-y-2 overflow-y-auto">
         {rows.map((r, i) => (
-          <div key={i} className={`grid grid-cols-[1fr_120px_110px_28px] items-center gap-1.5 rounded-lg p-1.5 ${rowValid(r) ? '' : 'bg-red-50'}`}>
+          <div key={i} className={`grid grid-cols-[1fr_120px_110px_28px] items-center gap-1.5 rounded-lg p-1.5 ${r.duplicate ? 'bg-slate-100 opacity-60' : rowValid(r) ? '' : 'bg-red-50'}`}>
             <input className={inputCls} value={r.label} onChange={e => patch(i, { label: e.target.value })} placeholder="Variante" />
             <input className={inputCls} value={r.code} onChange={e => patch(i, { code: e.target.value })} placeholder="Ref." />
             <input className={inputCls} value={r.price} onChange={e => patch(i, { price: e.target.value })} placeholder="Prix" />
@@ -215,12 +257,15 @@ function SingleArticleImport({ flatCats, onClose }: { flatCats: { id: string; la
           </div>
         ))}
       </div>
-      <p className="text-xs text-slate-500">{rows.length} variante{rows.length > 1 ? 's' : ''}. Les lignes en rouge ont une variante ou un prix manquant — corrigez-les avant d'importer.</p>
+      <p className="text-xs text-slate-500">
+        {newRows.length} nouvelle{newRows.length > 1 ? 's' : ''} variante{newRows.length > 1 ? 's' : ''} a ajouter
+        {rows.length > newRows.length ? ` (${rows.length - newRows.length} deja presente${rows.length - newRows.length > 1 ? 's' : ''}, grisee${rows.length - newRows.length > 1 ? 's' : ''} et ignoree${rows.length - newRows.length > 1 ? 's' : ''}).` : '.'}
+      </p>
       {error && <div className="rounded-lg bg-red-50 px-3 py-2 text-xs font-medium text-red-700">{error}</div>}
       <div className="flex justify-end gap-2">
         <button onClick={() => setRows(null)} className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600">Retour</button>
         <button onClick={submit} disabled={busy || !allValid} className="rounded-xl bg-navy px-6 py-2 text-sm font-bold text-white disabled:opacity-60">
-          {busy ? 'Enregistrement...' : `Creer l'article avec ${rows.length} variante${rows.length > 1 ? 's' : ''}`}
+          {busy ? 'Enregistrement...' : target === 'existing' ? `Ajouter ${newRows.length} variante${newRows.length > 1 ? 's' : ''}` : `Creer l'article avec ${newRows.length} variante${newRows.length > 1 ? 's' : ''}`}
         </button>
       </div>
     </>
