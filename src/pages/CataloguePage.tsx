@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ChevronDown, ChevronRight, PackagePlus, Search, X } from 'lucide-react'
+import { ChevronDown, ChevronRight, ClipboardList, PackagePlus, Search, X } from 'lucide-react'
 import { useSettings } from '../store/settings'
 import { useAuth } from '../store/auth'
 import type { Article } from '../types'
@@ -7,6 +7,7 @@ import { ArticleCard } from '../components/ArticleCard'
 import { useRemoveArticle } from '../lib/useRemoveArticle'
 import { ArticleDrawer } from '../components/ArticleDrawer'
 import { ArticleFormModal } from '../components/ArticleFormModal'
+import { ImportArticlesModal } from '../components/ImportArticlesModal'
 
 const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 
@@ -15,6 +16,7 @@ export function CataloguePage() {
   const { role } = useAuth()
   const removeArticle = useRemoveArticle()
   const [adding, setAdding] = useState(false)
+  const [importing, setImporting] = useState(false)
   const [catId, setCatId] = useState<string | null>(null)
   const [expanded, setExpanded] = useState<Set<string>>(new Set())
   const [query, setQuery] = useState('')
@@ -133,7 +135,10 @@ export function CataloguePage() {
           </label>
           <div className="text-sm text-slate-500">{list.length} article{list.length > 1 ? 's' : ''}</div>
           {import.meta.env.VITE_DESKTOP === '1' && role === 'admin' && (
-            <button onClick={() => setAdding(true)} className="flex items-center gap-2 rounded-xl bg-navy px-4 py-2.5 text-sm font-bold text-white shadow"><PackagePlus size={16} /> Ajouter un article</button>
+            <>
+              <button onClick={() => setImporting(true)} className="flex items-center gap-2 rounded-xl border border-navy px-4 py-2.5 text-sm font-bold text-navy"><ClipboardList size={16} /> Importer une liste</button>
+              <button onClick={() => setAdding(true)} className="flex items-center gap-2 rounded-xl bg-navy px-4 py-2.5 text-sm font-bold text-white shadow"><PackagePlus size={16} /> Ajouter un article</button>
+            </>
           )}
         </div>
 
@@ -150,6 +155,7 @@ export function CataloguePage() {
       </section>
 
       {import.meta.env.VITE_DESKTOP === '1' && adding && <ArticleFormModal defaultCategoryId={catId} onClose={() => setAdding(false)} />}
+      {import.meta.env.VITE_DESKTOP === '1' && importing && <ImportArticlesModal onClose={() => setImporting(false)} />}
       {open && <ArticleDrawer key={open.id} article={articles.find(a => a.id === open.id) ?? open} onClose={() => setOpen(null)} />}
     </div>
   )
