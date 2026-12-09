@@ -2285,30 +2285,11 @@
    "priceFrom": 820
   },
   {
-   "id": "PB001",
-   "name": "Sabot Bois SL006 Avec Doré",
-   "desc": "Pied bois incliné avec embout doré — 14,5cm.",
+   "id": "SBB042",
+   "name": "Sabot en Bois V 15cm",
+   "desc": "Pied bois en V, design incliné — 15cm.",
    "categoryId": "pietement-bois",
-   "img": "images/pietement-bois/slj006.png",
-   "gallery": [],
-   "video": null,
-   "promo": false,
-   "oldPrice": null,
-   "variants": [
-    {
-     "label": "14,5cm",
-     "price": 4.5,
-     "raw": "14,5cm — 4,500 DT"
-    }
-   ],
-   "priceFrom": 4.5
-  },
-  {
-   "id": "PB002",
-   "name": "Sabot Bois SL005 Avec Doré",
-   "desc": "Pied bois incliné avec embout doré — 15cm.",
-   "categoryId": "pietement-bois",
-   "img": "images/pietement-bois/sl005.png",
+   "img": "images/pietement-bois/sbb042.png",
    "gallery": [],
    "video": null,
    "promo": false,
@@ -2316,18 +2297,47 @@
    "variants": [
     {
      "label": "15cm",
-     "price": 4.5,
-     "raw": "15cm — 4,500 DT"
+     "price": 4.7,
+     "code": "SBB042"
     }
    ],
-   "priceFrom": 4.5
+   "priceFrom": 4.7
   },
   {
-   "id": "PB003",
+   "id": "SBB054",
    "name": "Sabot Bois Classique",
-   "desc": "Pied bois incliné style classique naturel — 15cm.",
+   "desc": "Pied bois incliné style classique — plusieurs tailles.",
    "categoryId": "pietement-bois",
-   "img": "images/pietement-bois/classique.png",
+   "img": "images/pietement-bois/sbb054.png",
+   "gallery": [],
+   "video": null,
+   "promo": false,
+   "oldPrice": null,
+   "variants": [
+    {
+     "label": "10cm",
+     "price": 2.8,
+     "code": "SBB054"
+    },
+    {
+     "label": "15cm",
+     "price": 4.5,
+     "code": "SBB055"
+    },
+    {
+     "label": "13cm",
+     "price": 3.5,
+     "code": "SBB0006"
+    }
+   ],
+   "priceFrom": 2.8
+  },
+  {
+   "id": "SBB047",
+   "name": "Sabot Forma Cylindrique",
+   "desc": "Pied bois cylindrique forme conique — 15cm.",
+   "categoryId": "pietement-bois",
+   "img": "images/pietement-bois/sbb047.png",
    "gallery": [],
    "video": null,
    "promo": false,
@@ -2336,55 +2346,88 @@
     {
      "label": "15cm",
      "price": 3.5,
-     "raw": "15cm — 3,500 DT"
+     "code": "SBB047"
     }
    ],
    "priceFrom": 3.5
   },
   {
-   "id": "PB004",
-   "name": "Sabot Bois SL003",
-   "desc": "Pied bois en V design moderne — 14cm.",
+   "id": "SBB0027",
+   "name": "Sabot en Bois en L",
+   "desc": "Pied bois en L, plusieurs dimensions.",
    "categoryId": "pietement-bois",
-   "img": "images/pietement-bois/sl003.jpg",
+   "img": "images/pietement-bois/sbb0027.png",
    "gallery": [],
    "video": null,
    "promo": false,
    "oldPrice": null,
    "variants": [
     {
-     "label": "14cm",
-     "price": 4,
-     "raw": "14cm — 4,000 DT"
-    }
-   ],
-   "priceFrom": 4
-  },
-  {
-   "id": "PB005",
-   "name": "Sabot Bois SL001",
-   "desc": "Pied bois incliné compact — 12cm.",
-   "categoryId": "pietement-bois",
-   "img": "images/pietement-bois/sl001.png",
-   "gallery": [],
-   "video": null,
-   "promo": false,
-   "oldPrice": null,
-   "variants": [
+     "label": "L 30/30 H7 L3.5",
+     "price": 4.5,
+     "code": "SBB0027"
+    },
     {
-     "label": "12cm",
+     "label": "L 15/15 H4.7 L3.5",
      "price": 3.5,
-     "raw": "12cm — 3,500 DT"
+     "code": "SBB038"
+    },
+    {
+     "label": "L 13/13 H4",
+     "price": 3
     }
    ],
-   "priceFrom": 3.5
+   "priceFrom": 3
   },
   {
-   "id": "PB006",
-   "name": "Sabot Bois SL004",
-   "desc": "Pied bois incliné élevé — 13cm.",
+   "id": "SBB0020",
+   "name": "Sabot en Bois SL008 Cylindrique",
+   "desc": "Pied bois tripode cylindrique — D5, H15.",
    "categoryId": "pietement-bois",
-   "img": "images/pietement-bois/sl004.png",
+   "img": "images/pietement-bois/sbb0020.png",
+   "gallery": [],
+   "video": null,
+   "promo": false,
+   "oldPrice": null,
+   "variants": [
+    {
+     "label": "D5 H15",
+     "price": 6,
+     "code": "SBB0020"
+    }
+   ],
+   "priceFrom": 6
+  },
+  {
+   "id": "SBB049",
+   "name": "Sabot Rayé",
+   "desc": "Pied bois rayé / cannelé, plusieurs tailles.",
+   "categoryId": "pietement-bois",
+   "img": "images/pietement-bois/sbb049.png",
+   "gallery": [],
+   "video": null,
+   "promo": false,
+   "oldPrice": null,
+   "variants": [
+    {
+     "label": "15cm",
+     "price": 5,
+     "code": "SBB049"
+    },
+    {
+     "label": "13cm",
+     "price": 4.5,
+     "code": "SBB028"
+    }
+   ],
+   "priceFrom": 4.5
+  },
+  {
+   "id": "SBB039",
+   "name": "Sabot en Bois 3 Boules",
+   "desc": "Pied bois sculpté à 3 boules — 13cm.",
+   "categoryId": "pietement-bois",
+   "img": "images/pietement-bois/sbb039.png",
    "gallery": [],
    "video": null,
    "promo": false,
@@ -2393,273 +2436,327 @@
     {
      "label": "13cm",
      "price": 4.5,
-     "raw": "13cm — 4,500 DT"
+     "code": "SBB039"
     }
    ],
    "priceFrom": 4.5
   },
   {
-   "id": "PB007",
-   "name": "Sabot Bois SL002 Avec Doré",
-   "desc": "Sabot bois plat rectangulaire avec finition dorée — 4,4cm.",
+   "id": "SBB024",
+   "name": "Sabot en Bois Cylindrique",
+   "desc": "Pied bois cylindrique compact, plusieurs tailles.",
    "categoryId": "pietement-bois",
-   "img": "images/pietement-bois/sl002.png",
+   "img": "images/pietement-bois/sbb024.png",
    "gallery": [],
    "video": null,
    "promo": false,
    "oldPrice": null,
    "variants": [
     {
-     "label": "4,4cm",
-     "price": 4,
-     "raw": "4,4cm — 4,000 DT"
+     "label": "D5 H5",
+     "price": 1.3,
+     "code": "SBB024"
+    },
+    {
+     "label": "3cm",
+     "price": 0.9,
+     "code": "SBB040"
     }
    ],
-   "priceFrom": 4
+   "priceFrom": 0.9
   },
   {
-   "id": "PB010",
-   "name": "Sabot Bois 20/20",
-   "desc": "Sabot bois carré angulaire massif — 5,5cm.",
+   "id": "PTB0003",
+   "name": "Pied en Bois",
+   "desc": "Pieds et sabots en bois, plusieurs tailles.",
    "categoryId": "pietement-bois",
-   "img": "images/pietement-bois/20x20.png",
+   "img": "images/pietement-bois/ptb0003.png",
    "gallery": [],
    "video": null,
    "promo": false,
    "oldPrice": null,
    "variants": [
     {
-     "label": "5,5cm",
-     "price": 11.5,
-     "raw": "5,5cm — 11,500 DT"
-    }
-   ],
-   "priceFrom": 11.5
-  },
-  {
-   "id": "PB011",
-   "name": "Sabot Bois SL008",
-   "desc": "Pied bois en T compact — 5,5cm.",
-   "categoryId": "pietement-bois",
-   "img": "images/pietement-bois/sl008.png",
-   "gallery": [],
-   "video": null,
-   "promo": false,
-   "oldPrice": null,
-   "variants": [
-    {
-     "label": "5,5cm",
-     "price": 6,
-     "raw": "5,5cm — 6,000 DT"
-    }
-   ],
-   "priceFrom": 6
-  },
-  {
-   "id": "PB012",
-   "name": "Sabot en Bois",
-   "desc": "Sabot en bois naturel — 13cm.",
-   "categoryId": "pietement-bois",
-   "img": "images/pietement-bois/sabot en bois.jpg",
-   "gallery": [],
-   "video": null,
-   "promo": false,
-   "oldPrice": null,
-   "variants": [
-    {
-     "label": "13cm (pièce)",
-     "price": 4.5,
-     "raw": "13cm — 4,500 DT / pièce"
-    }
-   ],
-   "priceFrom": 4.5
-  },
-  {
-   "id": "PB013",
-   "name": "Sabot en Bois Rayé",
-   "desc": "Sabot en bois avec motif rayé — 13cm.",
-   "categoryId": "pietement-bois",
-   "img": "images/pietement-bois/sabot en bois réyé.jpg",
-   "gallery": [],
-   "video": null,
-   "promo": false,
-   "oldPrice": null,
-   "variants": [
-    {
-     "label": "13cm (pièce)",
-     "price": 4.5,
-     "raw": "13cm — 4,500 DT / pièce"
-    }
-   ],
-   "priceFrom": 4.5
-  },
-  {
-   "id": "PB014",
-   "name": "Sabot 3 Boules",
-   "desc": "Sabot en bois sculpté à 3 boules — 13cm.",
-   "categoryId": "pietement-bois",
-   "img": "images/pietement-bois/sabot 3 boule.jpg",
-   "gallery": [],
-   "video": null,
-   "promo": false,
-   "oldPrice": null,
-   "variants": [
-    {
-     "label": "13cm (pièce)",
-     "price": 4,
-     "raw": "13cm — 4,000 DT / pièce"
-    }
-   ],
-   "priceFrom": 4
-  },
-  {
-   "id": "PB015",
-   "name": "Sabot 4 Boules",
-   "desc": "Sabot en bois sculpté à 4 boules — 13cm.",
-   "categoryId": "pietement-bois",
-   "img": "images/pietement-bois/sabot 4 boule.jpg",
-   "gallery": [],
-   "video": null,
-   "promo": false,
-   "oldPrice": null,
-   "variants": [
-    {
-     "label": "13cm (pièce)",
-     "price": 4.5,
-     "raw": "13cm — 4,500 DT / pièce"
-    }
-   ],
-   "priceFrom": 4.5
-  },
-  {
-   "id": "PB016",
-   "name": "Boule en Bois",
-   "desc": "Boule décorative en bois pour piètement — 5cm.",
-   "categoryId": "pietement-bois",
-   "img": "images/pietement-bois/boule en bois.jpg",
-   "gallery": [],
-   "video": null,
-   "promo": false,
-   "oldPrice": null,
-   "variants": [
-    {
-     "label": "5cm (pièce)",
-     "price": 1.2,
-     "raw": "5cm — 1,200 DT / pièce"
-    }
-   ],
-   "priceFrom": 1.2
-  },
-  {
-   "id": "PB017",
-   "name": "Pied en Bois 40cm",
-   "desc": "Pied en bois massif — 40cm.",
-   "categoryId": "pietement-bois",
-   "img": "images/pietement-bois/pied en bois 40cm.jpg",
-   "gallery": [],
-   "video": null,
-   "promo": false,
-   "oldPrice": null,
-   "variants": [
-    {
-     "label": "40cm (pièce)",
-     "price": 8,
-     "raw": "40cm — 8,000 DT / pièce"
-    }
-   ],
-   "priceFrom": 8
-  },
-  {
-   "id": "PB018",
-   "name": "Pied en Bois 75cm",
-   "desc": "Pied en bois massif — 75cm.",
-   "categoryId": "pietement-bois",
-   "img": "images/pietement-bois/pied en bois 75cm.jpg",
-   "gallery": [],
-   "video": null,
-   "promo": false,
-   "oldPrice": null,
-   "variants": [
-    {
-     "label": "75cm (pièce)",
+     "label": "75cm",
      "price": 15,
-     "raw": "75cm — 15,000 DT / pièce"
-    }
-   ],
-   "priceFrom": 15
-  },
-  {
-   "id": "PB020",
-   "name": "Sabot en Bois 42cm avec Boulon",
-   "desc": "Sabot en bois avec boulon de fixation — 42cm.",
-   "categoryId": "pietement-bois",
-   "img": "images/pietement-bois/sabot en bois 42 cm avec boulon .jpg",
-   "gallery": [],
-   "video": null,
-   "promo": false,
-   "oldPrice": null,
-   "variants": [
+     "code": "PTB0003"
+    },
     {
-     "label": "42cm (pièce)",
-     "price": 8,
-     "raw": "42cm — 8,000 DT / pièce"
-    }
-   ],
-   "priceFrom": 8
-  },
-  {
-   "id": "PB019",
-   "name": "Pied en Bois 85cm",
-   "desc": "Pied en bois massif — 85cm.",
-   "categoryId": "pietement-bois",
-   "img": "images/pietement-bois/pied en bois 75cm.jpg",
-   "gallery": [],
-   "video": null,
-   "promo": false,
-   "oldPrice": null,
-   "variants": [
-    {
-     "label": "85cm (pièce)",
+     "label": "85cm",
      "price": 20,
-     "raw": "85cm — 20,000 DT / pièce"
+     "code": "SBB041"
+    },
+    {
+     "label": "30cm",
+     "price": 7,
+     "code": "SBB046"
+    },
+    {
+     "label": "Conique 40cm",
+     "price": 8,
+     "code": "SBB023"
+    },
+    {
+     "label": "Conique 27cm",
+     "price": 6.5,
+     "code": "SBB029"
+    },
+    {
+     "label": "Conique 20cm",
+     "price": 5,
+     "code": "SBB030"
     }
    ],
-   "priceFrom": 20
+   "priceFrom": 5
   },
   {
-   "id": "PB021",
-   "name": "Sabot en Bois 10cm",
-   "desc": "Sabot en bois naturel d'angle — 10cm.",
+   "id": "SBB0069",
+   "name": "Pied en Bois Hêtre Conique",
+   "desc": "Pied en bois hêtre conique, plusieurs tailles.",
    "categoryId": "pietement-bois",
-   "img": "images/pietement-bois/sabot en bois 10cm.jpg",
+   "img": "images/pietement-bois/sbb0069.png",
    "gallery": [],
    "video": null,
    "promo": false,
    "oldPrice": null,
    "variants": [
     {
-     "label": "10cm (pièce)",
+     "label": "12cm",
+     "price": 4.5,
+     "code": "SBB0069"
+    },
+    {
+     "label": "9cm",
      "price": 3.5,
-     "raw": "10cm — 3,500 DT / pièce"
+     "code": "SBB0070"
     }
    ],
    "priceFrom": 3.5
   },
   {
-   "id": "PB022",
-   "name": "Sabot en Bois Rond 13cm",
-   "desc": "Sabot en bois naturel rond d'angle — 13cm.",
+   "id": "SBB060",
+   "name": "Boule en Bois H5cm",
+   "desc": "Boule décorative en bois pour piètement — 5cm.",
    "categoryId": "pietement-bois",
-   "img": "images/pietement-bois/sabot en bois rond 13cm.jpg",
+   "img": "images/pietement-bois/sbb060.png",
    "gallery": [],
    "video": null,
    "promo": false,
    "oldPrice": null,
    "variants": [
     {
-     "label": "13cm (pièce)",
+     "label": "H5cm",
+     "price": 5,
+     "code": "SBB060"
+    }
+   ],
+   "priceFrom": 5
+  },
+  {
+   "id": "SBB059",
+   "name": "Boule en Bois H5cm Rayée",
+   "desc": "Boule en bois rayée pour piètement — 5cm.",
+   "categoryId": "pietement-bois",
+   "img": "images/pietement-bois/sbb059.png",
+   "gallery": [],
+   "video": null,
+   "promo": false,
+   "oldPrice": null,
+   "variants": [
+    {
+     "label": "H5cm",
+     "price": 5.5,
+     "code": "SBB059"
+    }
+   ],
+   "priceFrom": 5.5
+  },
+  {
+   "id": "SBB057",
+   "name": "Boule en Bois H7cm",
+   "desc": "Boule décorative en bois pour piètement — 7cm.",
+   "categoryId": "pietement-bois",
+   "img": "images/pietement-bois/sbb057.png",
+   "gallery": [],
+   "video": null,
+   "promo": false,
+   "oldPrice": null,
+   "variants": [
+    {
+     "label": "H7cm",
+     "price": 6,
+     "code": "SBB057"
+    }
+   ],
+   "priceFrom": 6
+  },
+  {
+   "id": "SBB058",
+   "name": "Boule en Bois H7cm Rayée",
+   "desc": "Boule en bois rayée pour piètement — 7cm.",
+   "categoryId": "pietement-bois",
+   "img": "images/pietement-bois/sbb058.png",
+   "gallery": [],
+   "video": null,
+   "promo": false,
+   "oldPrice": null,
+   "variants": [
+    {
+     "label": "H7cm",
+     "price": 6.5,
+     "code": "SBB058"
+    }
+   ],
+   "priceFrom": 6.5
+  },
+  {
+   "id": "SBB045",
+   "name": "Sabot Cylindrique",
+   "desc": "Pied bois cylindrique — diamètre 7cm, hauteur 5cm.",
+   "categoryId": "pietement-bois",
+   "img": "images/pietement-bois/sbb045.png",
+   "gallery": [],
+   "video": null,
+   "promo": false,
+   "oldPrice": null,
+   "variants": [
+    {
+     "label": "D7 H5",
+     "price": 2.5,
+     "code": "SBB045"
+    }
+   ],
+   "priceFrom": 2.5
+  },
+  {
+   "id": "SBB0014",
+   "name": "Sabot en Bois SL003",
+   "desc": "Pied bois en T — 14cm.",
+   "categoryId": "pietement-bois",
+   "img": "images/pietement-bois/sbb0014.png",
+   "gallery": [],
+   "video": null,
+   "promo": false,
+   "oldPrice": null,
+   "variants": [
+    {
+     "label": "14cm",
+     "price": 3.5,
+     "code": "SBB0014"
+    }
+   ],
+   "priceFrom": 3.5
+  },
+  {
+   "id": "SBB062",
+   "name": "Boule en Bois H7cm Rayée avec Tige",
+   "desc": "Boule en bois rayée avec tige — 7cm.",
+   "categoryId": "pietement-bois",
+   "img": "images/pietement-bois/sbb062.png",
+   "gallery": [],
+   "video": null,
+   "promo": false,
+   "oldPrice": null,
+   "variants": [
+    {
+     "label": "H7cm",
+     "price": 7.5,
+     "code": "SBB062"
+    }
+   ],
+   "priceFrom": 7.5
+  },
+  {
+   "id": "SBB0091",
+   "name": "Sabot en Bois 6 Bandes Dorées",
+   "desc": "Pied bois à bandes dorées — 5,8cm.",
+   "categoryId": "pietement-bois",
+   "img": "images/pietement-bois/sbb0091.png",
+   "gallery": [],
+   "video": null,
+   "promo": false,
+   "oldPrice": null,
+   "variants": [
+    {
+     "label": "H5.8cm",
+     "price": 5,
+     "code": "SBB0091"
+    }
+   ],
+   "priceFrom": 5
+  },
+  {
+   "id": "SBB061",
+   "name": "Boule en Bois H7cm avec Tige",
+   "desc": "Boule en bois avec tige — 7cm.",
+   "categoryId": "pietement-bois",
+   "img": "images/pietement-bois/sbb061.png",
+   "gallery": [],
+   "video": null,
+   "promo": false,
+   "oldPrice": null,
+   "variants": [
+    {
+     "label": "H7cm",
+     "price": 7,
+     "code": "SBB061"
+    }
+   ],
+   "priceFrom": 7
+  },
+  {
+   "id": "SBB0003",
+   "name": "Sabot SL002 Avec Doré",
+   "desc": "Sabot bois plat avec finition dorée — 4,5cm.",
+   "categoryId": "pietement-bois",
+   "img": "images/pietement-bois/sbb0003.png",
+   "gallery": [],
+   "video": null,
+   "promo": false,
+   "oldPrice": null,
+   "variants": [
+    {
+     "label": "H4.5",
+     "price": 3,
+     "code": "SBB0003"
+    }
+   ],
+   "priceFrom": 3
+  },
+  {
+   "id": "SBB0008",
+   "name": "Sabot en Bois Zigzag",
+   "desc": "Pied bois motif zigzag — 5cm.",
+   "categoryId": "pietement-bois",
+   "img": "images/pietement-bois/sbb0008.png",
+   "gallery": [],
+   "video": null,
+   "promo": false,
+   "oldPrice": null,
+   "variants": [
+    {
+     "label": "H5cm",
      "price": 4.5,
-     "raw": "13cm — 4,500 DT / pièce"
+     "code": "SBB0008"
+    }
+   ],
+   "priceFrom": 4.5
+  },
+  {
+   "id": "SBB0090",
+   "name": "Sabot en Bois Doré en Noir",
+   "desc": "Pied bois doré finition noire — 5cm.",
+   "categoryId": "pietement-bois",
+   "img": "images/pietement-bois/sbb0090.png",
+   "gallery": [],
+   "video": null,
+   "promo": false,
+   "oldPrice": null,
+   "variants": [
+    {
+     "label": "H5cm",
+     "price": 4.5,
+     "code": "SBB0090"
     }
    ],
    "priceFrom": 4.5
