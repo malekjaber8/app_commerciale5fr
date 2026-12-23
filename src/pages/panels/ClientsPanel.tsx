@@ -8,7 +8,7 @@ import { ClientModal } from '../../components/ClientModal'
 import { Empty, inputCls } from '../../components/ui'
 
 interface Props {
-  /** Restreint aux clients d'un commercial (admin : vue detaillee d'un commercial). */
+  /** Restreint aux clients d'un commercial precis (vue detaillee admin) ; sinon liste partagee (tous les clients). */
   ownerUid?: string
   ownerName?: string
   admin?: boolean
@@ -17,7 +17,7 @@ interface Props {
 export function ClientsPanel({ ownerUid, ownerName, admin }: Props) {
   const { uid, profile } = useAuth()
   const { ask } = useDialogs()
-  const scope = ownerUid ?? (admin ? undefined : uid ?? undefined)
+  const scope = ownerUid
   const [clients, setClients] = useState<Client[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
@@ -58,7 +58,7 @@ export function ClientsPanel({ ownerUid, ownerName, admin }: Props) {
         <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
           <table className="w-full min-w-[640px] text-sm">
             <thead className="bg-slate-50 text-left text-xs uppercase text-slate-500">
-              <tr><th className="p-3">Client</th><th className="p-3">Contact</th><th className="p-3">Matricule</th>{admin && !ownerUid && <th className="p-3">Commercial</th>}<th /></tr>
+              <tr><th className="p-3">Client</th><th className="p-3">Contact</th><th className="p-3">Matricule</th>{!ownerUid && <th className="p-3">Commercial</th>}<th /></tr>
             </thead>
             <tbody>
               {shown.map(c => (
@@ -66,10 +66,10 @@ export function ClientsPanel({ ownerUid, ownerName, admin }: Props) {
                   <td className="p-3"><div className="font-semibold text-slate-800">{c.name}</div><div className="text-xs text-slate-400">{c.address}</div></td>
                   <td className="p-3 text-slate-600"><div>{c.phone}</div><div className="text-xs text-slate-400">{c.email}</div></td>
                   <td className="p-3 text-slate-500">{c.taxId || '-'}</td>
-                  {admin && !ownerUid && <td className="p-3 text-slate-500">{c.ownerName || '-'}</td>}
+                  {!ownerUid && <td className="p-3 text-slate-500">{c.ownerName || '-'}</td>}
                   <td className="p-3">
                     <div className="flex justify-end gap-1">
-                      <button onClick={() => setEditing(c)} className="rounded-lg border border-slate-200 p-1.5 text-slate-500 hover:bg-slate-50"><Pencil size={15} /></button>
+                      {(admin || c.ownerUid === uid) && <button onClick={() => setEditing(c)} className="rounded-lg border border-slate-200 p-1.5 text-slate-500 hover:bg-slate-50"><Pencil size={15} /></button>}
                       {admin && <button onClick={() => remove(c)} className="rounded-lg border border-slate-200 p-1.5 text-slate-500 hover:bg-red-50 hover:text-red-600"><Trash2 size={15} /></button>}
                     </div>
                   </td>

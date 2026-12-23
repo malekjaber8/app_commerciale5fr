@@ -159,7 +159,7 @@ export function QuotePage() {
         </div>
 
         {picking && uid && (
-          <ClientPickerModal uid={uid} ownerName={profile?.name || ''} searchAll={role === 'admin'} onClose={() => setPicking(false)}
+          <ClientPickerModal uid={uid} ownerName={profile?.name || ''} onClose={() => setPicking(false)}
             onPick={c => { setClient(c); setPicking(false); setStep('review') }} />
         )}
         {importing && <ImportOrderModal onClose={() => setImporting(false)} />}
@@ -304,7 +304,7 @@ export function QuotePage() {
       {adding && <ArticlePickerModal onClose={() => setAdding(false)} />}
       {importing && <ImportOrderModal onClose={() => setImporting(false)} />}
       {picking && uid && (
-        <ClientPickerModal uid={uid} ownerName={profile?.name || ''} searchAll={role === 'admin'} onClose={() => setPicking(false)}
+        <ClientPickerModal uid={uid} ownerName={profile?.name || ''} onClose={() => setPicking(false)}
           onPick={c => { setClient(c); setPicking(false) }} />
       )}
     </div>

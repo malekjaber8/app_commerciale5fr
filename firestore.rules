@@ -76,12 +76,11 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    // Clients : chaque commercial gere les siens ; l'admin gere tout
+    // Clients : liste partagee entre tous les commerciaux (lecture) ; chacun cree/modifie les siens ; l'admin gere tout
     match /clients/{clientId} {
       allow create: if (isCommercial() || isAdmin())
         && (isAdmin() || request.resource.data.ownerUid == request.auth.uid);
-      allow read: if isAdmin()
-        || (isCommercial() && resource.data.ownerUid == request.auth.uid);
+      allow read: if isAdmin() || isCommercial();
       allow update: if isAdmin()
         || (isCommercial()
             && resource.data.ownerUid == request.auth.uid

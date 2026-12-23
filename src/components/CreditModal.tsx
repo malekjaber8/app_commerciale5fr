@@ -171,7 +171,7 @@ export function CreditModal({ ownerUid, ownerName, existing, initialClient, onCl
       </div>
 
       {picking && (
-        <ClientPickerModal uid={uid ?? ''} ownerName={profile?.name || ''} searchAll onClose={() => setPicking(false)}
+        <ClientPickerModal uid={uid ?? ''} ownerName={profile?.name || ''} onClose={() => setPicking(false)}
           onPick={c => { setClient(c.name); setPicking(false) }} />
       )}
     </Modal>

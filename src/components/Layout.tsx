@@ -1,13 +1,14 @@
-import { NavLink, Outlet } from 'react-router-dom'
-import { Download, FileText, History, LayoutGrid, LogOut, Scissors, Shield, Users } from 'lucide-react'
+import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { AlertTriangle, Download, FileText, History, LayoutGrid, LogOut, Scissors, Shield, Users } from 'lucide-react'
 import { useQuote } from '../store/quote'
 import { useAuth } from '../store/auth'
 import { IS_DESKTOP } from '../config'
 import { InstallButton } from './InstallButton'
 
 export function Layout() {
-  const { count } = useQuote()
+  const { count, editing, clear } = useQuote()
   const { role, profile, email, logout } = useAuth()
+  const navigate = useNavigate()
   // Boutons du menu : icone au-dessus, texte toujours visible, grande zone tactile (tablette)
   const link = ({ isActive }: { isActive: boolean }) =>
     `relative flex min-h-[60px] min-w-[68px] flex-col items-center justify-center gap-1 rounded-xl px-3 py-2 text-[13px] font-semibold leading-none transition sm:min-w-[84px] ${
@@ -68,6 +69,13 @@ export function Layout() {
           </button>
         </nav>
       </header>
+      {editing && (
+        <div className="no-print flex items-center gap-3 bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-800 sm:px-6">
+          <AlertTriangle size={16} className="shrink-0" />
+          <span className="min-w-0 truncate">Modification en cours du devis {editing.number} de {editing.client} — n'ajoutez pas d'articles pour un autre client sans annuler.</span>
+          <button onClick={() => { clear(); navigate('/') }} className="ml-auto shrink-0 rounded-lg border border-amber-300 bg-white px-3 py-1 text-xs font-bold text-amber-800 hover:bg-amber-100">Annuler la modification</button>
+        </div>
+      )}
       <main className="min-h-0 flex-1">
         <Outlet />
       </main>
